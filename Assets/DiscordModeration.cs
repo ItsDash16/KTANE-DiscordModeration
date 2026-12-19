@@ -10,33 +10,34 @@ using Math = ExMath;
 using System.Diagnostics;
 using Debug = UnityEngine.Debug;
 
-public class DiscordModeration : MonoBehaviour {
+public class DiscordModeration : MonoBehaviour
+{
 
-   public KMBombInfo Bomb;
-   public KMAudio Audio;
-   public KMNeedyModule Needy;
+    public KMBombInfo Bomb;
+    public KMAudio Audio;
+    public KMNeedyModule Needy;
 
-   // BUTTONS
-   public KMSelectable IgnoreButton;
-   public KMSelectable WarnButton;
-   public KMSelectable TimeoutButton;
-   public KMSelectable KickButton;
-   public KMSelectable BanButton;
+    // BUTTONS
+    public KMSelectable IgnoreButton;
+    public KMSelectable WarnButton;
+    public KMSelectable TimeoutButton;
+    public KMSelectable KickButton;
+    public KMSelectable BanButton;
 
-   // TEXT
-   public TextMesh textUsername;
-   public TextMesh textMessage;
-   //message
-   public TextMesh textWarnCount;
-   public TextMesh textChannelSent;
-   public TextMesh textDateJoined;
+    // TEXT
+    public TextMesh textUsername;
+    public TextMesh textMessage;
+    //message
+    public TextMesh textWarnCount;
+    public TextMesh textChannelSent;
+    public TextMesh textDateJoined;
 
-   // SCREEN
-   public SpriteRenderer Screen;
-   public Sprite[] ReportBaseImages;
+    // SCREEN
+    public SpriteRenderer Screen;
+    public Sprite[] ReportBaseImages;
 
-   // FAKE USERNAMES
-   private List<string> Usernames = new List<string> {
+    // FAKE USERNAMES
+    private List<string> Usernames = new List<string> {
       "pixel_drifter99", "shadow.byte42", "cyber_muffin01", "velvet.glitch", "neon_turnip77",
       "frost.byte_x", "cosmic_waffle12", "echo.void_88", "turbo_sloth23", "lunar.static04",
       "quantum_pickle", "silent.spark_9", "hyper_toast55", "mystic.noodle3", "solar_flare_07",
@@ -115,11 +116,11 @@ public class DiscordModeration : MonoBehaviour {
       "tart.lemon_310", "pie.crust_320", "cake.slice_330", "cookie.jar_340", "brownie.bi_350",
       "fudge.choc_360", "truffle.oi_370", "caramel.ap_380", "toffee.bit_390", "VeryRareUsername"
    };
-   private List<string> channelList = new List<string>
+    private List<string> channelList = new List<string>
    {
       "#general", "#offtopic", "#art", "#promoting", "#gaming", "#voice-chat"
    };
-   private List<string> rule0db = new List<string>
+    private List<string> rule0db = new List<string>
    {
       "how are you doin?",
       "hi defuser! this message is very rare! feel free to ignore this message. ty MykiiVT for being my secret santa!",
@@ -130,7 +131,7 @@ public class DiscordModeration : MonoBehaviour {
       "can someone link the patch notes? i missed them",
       "what sensitivity do you guys use for aiming?",
       "honestly the soundtrack in this game is 10/10",
-      "good morning chat, hope everyone is having a chill weekend", 
+      "good morning chat, hope everyone is having a chill weekend",
       "BRO I JUST PULLED THE RAREST ITEM IN THE GAME LETS GOOOOOO!!!!",
       "i'm gonna destroy you in 1v1 later bro, get ready to lose lol",
       "honestly i hate playing against that character, people who main him are built different",
@@ -143,7 +144,7 @@ public class DiscordModeration : MonoBehaviour {
       "you're actually insane at this game dude, how did you hit that shot?!"
    };
 
-   private List<string> rule1db = new List<string>
+    private List<string> rule1db = new List<string>
    {
       "tenía que ser un verdadero imbécil.",
       "hey moderator when was the last time you ate a non mcdonalds meal",
@@ -167,7 +168,7 @@ public class DiscordModeration : MonoBehaviour {
       "keep barking loser, you still got carried the whole match"
    };
 
-   private List<string> rule2db = new List<string>
+    private List<string> rule2db = new List<string>
    {
       "at least i have a working leg",
       "shut up, loser, go back to the pigsty where you came from",
@@ -191,7 +192,7 @@ public class DiscordModeration : MonoBehaviour {
       "SHUT UP OR I'LL BREAK INTO YOUR HOUSE AND FUCKING DO YOUR MOTHER AS YOU SLEEP!!!1!"
    };
 
-   private List<string> rule3db = new List<string>
+    private List<string> rule3db = new List<string>
    {
       "NO DON'T GO LEFT!! GO RIGHT THERE'S A CHEST BEHIND THE WALL!",
       "why are you using that weapon?? switch to the sword immediately you're doing it wrong",
@@ -215,7 +216,7 @@ public class DiscordModeration : MonoBehaviour {
       "you need to jump and alt+f4 right before the platform drops so the game saves your position mid-air"
    };
 
-   private List<string> rule5db = new List<string>
+    private List<string> rule5db = new List<string>
    {
       "APOSDFIDAISJFSUFHISAUPFHAIUSFHISAUH",
       "Crazy? I was crazy once. they locked me in a room. a rubber room a rubber room full of rats. the rats made me crazy. Crazy? I was crazy once. they locked me in a room.",
@@ -239,7 +240,7 @@ public class DiscordModeration : MonoBehaviour {
       "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥"
    };
 
-   private List<string> rule6db = new List<string>
+    private List<string> rule6db = new List<string>
    {
       "yo guys come watch my stream https://www.twitch.tv/exilibr",
       "https://bit.ly/freegamestrust just download the pirate copy, it costs like, 0 dollars",
@@ -263,7 +264,7 @@ public class DiscordModeration : MonoBehaviour {
       "new montage just dropped!! like and comment please https://youtu.be/montage2026"
    };
 
-   private List<string> rule7db = new List<string>
+    private List<string> rule7db = new List<string>
    {
       "alguem aqui fala portugues? queria poder arrumar um papo",
       "pourquoi tout le monde parle anglais ici? ou sont les français dans cette conversation?",
@@ -287,9 +288,9 @@ public class DiscordModeration : MonoBehaviour {
       "Шамасы, бұл 2024 жылдың сәуірінде орын алған оқиға."
    };
 
-   private List<List<string>> allMessages;
+    private List<List<string>> allMessages;
 
-   private List<List<int>> rule0channels = new List<List<int>> {
+    private List<List<int>> rule0channels = new List<List<int>> {
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 2, 3, 4, 5 },
       new List<int> { 0, 1, 5 },
@@ -312,7 +313,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 4, 5 }
    };
 
-   private List<List<int>> rule1channels = new List<List<int>> {
+    private List<List<int>> rule1channels = new List<List<int>> {
       new List<int> { 0, 1, 4, 5 },
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 5 },
@@ -335,7 +336,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 4, 5 }
    };
 
-   private List<List<int>> rule2channels = new List<List<int>> {
+    private List<List<int>> rule2channels = new List<List<int>> {
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 4, 5 },
       new List<int> { 0, 1, 5 },
@@ -358,7 +359,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 0, 1, 4, 5 }
    };
 
-   private List<List<int>> rule3channels = new List<List<int>> {
+    private List<List<int>> rule3channels = new List<List<int>> {
       new List<int> { 4, 5 },
       new List<int> { 4, 5 },
       new List<int> { 4, 5 },
@@ -381,7 +382,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 4, 5 }
    };
 
-   private List<List<int>> rule5channels = new List<List<int>> {
+    private List<List<int>> rule5channels = new List<List<int>> {
       new List<int> { 0, 1, 2, 3, 4, 5 },
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 2, 3, 4, 5 },
@@ -404,7 +405,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 0, 1, 2, 3, 4, 5 }
    };
 
-   private List<List<int>> rule6channels = new List<List<int>> {
+    private List<List<int>> rule6channels = new List<List<int>> {
       new List<int> { 3 },
       new List<int> { 3 },
       new List<int> { 3 },
@@ -427,7 +428,7 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 3 }
    };
 
-   private List<List<int>> rule7channels = new List<List<int>> {
+    private List<List<int>> rule7channels = new List<List<int>> {
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 5 },
       new List<int> { 0, 1, 4, 5 },
@@ -450,432 +451,459 @@ public class DiscordModeration : MonoBehaviour {
       new List<int> { 0, 1, 5 }
    };
 
-   private List<List<List<int>>> allRuleChannels;
+    private List<List<List<int>>> allRuleChannels;
 
-   // VARS
-   private int warnCount;
-   private bool lessThan1Week;
-   private bool channelCorrect;
-   private int ruleToBreak;
-   private int indexMessage;
-   private string ButtonToPress;
-   private string RuleBrokenDebug;
-   private bool ModuleActive;
-   private string messageChosen;
+    // VARS
+    private int warnCount;
+    private bool lessThan1Week;
+    private bool channelCorrect;
+    private int ruleToBreak;
+    private int indexMessage;
+    private string ButtonToPress;
+    private string RuleBrokenDebug;
+    private bool ModuleActive;
+    private string messageChosen;
 
-   static int ModuleIdCounter = 1;
-   int ModuleId;
-   private bool ModuleSolved;
+    static int ModuleIdCounter = 1;
+    int ModuleId;
+    private bool ModuleSolved;
 
-   void Awake () { //Avoid doing calculations in here regarding edgework. Just use this for setting up buttons for simplicity.
-      ModuleId = ModuleIdCounter++;
-      Needy.OnActivate += Activate;
-      Needy.OnNeedyActivation += OnNeedyActivation;
-      Needy.OnNeedyDeactivation += OnNeedyDeactivation;
-      Needy.OnTimerExpired += OnTimerExpired;
-      
-      IgnoreButton.OnInteract += delegate () { IgnorePress(); return false; };
-      WarnButton.OnInteract += delegate () { WarnPress(); return false; };
-      TimeoutButton.OnInteract += delegate () { TimeoutPress(); return false; };
-      KickButton.OnInteract += delegate () { KickPress(); return false; };
-      BanButton.OnInteract += delegate () { BanPress(); return false; };
+    public KMSelectable ModuleSelectable;
+    private KMSelectable[] Buttons = new KMSelectable[5];
 
-      ModuleActive = false;
+    void Awake()
+    { //Avoid doing calculations in here regarding edgework. Just use this for setting up buttons for simplicity.
+        ModuleId = ModuleIdCounter++;
+        Needy.OnActivate += Activate;
+        Needy.OnNeedyActivation += OnNeedyActivation;
+        Needy.OnNeedyDeactivation += OnNeedyDeactivation;
+        Needy.OnTimerExpired += OnTimerExpired;
 
-      allMessages = new List<List<string>>
+        IgnoreButton.OnInteract += delegate () { IgnorePress(); return false; };
+        WarnButton.OnInteract += delegate () { WarnPress(); return false; };
+        TimeoutButton.OnInteract += delegate () { TimeoutPress(); return false; };
+        KickButton.OnInteract += delegate () { KickPress(); return false; };
+        BanButton.OnInteract += delegate () { BanPress(); return false; };
+        ModuleActive = false;
+
+        Buttons[0] = IgnoreButton;
+        Buttons[1] = WarnButton;
+        Buttons[2] = TimeoutButton;
+        Buttons[3] = KickButton;
+        Buttons[4] = BanButton;
+        foreach (var b in Buttons)
+            b.gameObject.SetActive(false);
+
+
+        allMessages = new List<List<string>>
       {
          rule0db, rule1db, rule2db, rule3db, rule5db, rule6db, rule7db
       };
-      
-      allRuleChannels = new List<List<List<int>>>
+
+        allRuleChannels = new List<List<List<int>>>
       {
          rule0channels,  rule1channels, rule2channels, rule3channels, rule5channels, rule6channels, rule7channels
       };
 
-      ResetModule();
-      ModuleActive = false;
-   }
+        ResetModule();
+        ModuleActive = false;
+    }
 
-   void IgnorePress()
-   {
-      Debug.LogFormat("[Discord Moderation #{0}] Button pressed: IGNORE", ModuleId);
-      if (ModuleActive)
-      {
-         if (ButtonToPress == "IGNORE")
-         {
-            Audio.PlaySoundAtTransform("Pass", transform);
-            Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
-            OnNeedyDeactivation();
-         }
-         else
-         {
-            Strike();
-            OnNeedyDeactivation();
-            Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
-         }
-      }
-   }
+    void IgnorePress()
+    {
+        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: IGNORE", ModuleId);
+        if (ModuleActive)
+        {
+            if (ButtonToPress == "IGNORE")
+            {
+                Audio.PlaySoundAtTransform("Pass", transform);
+                Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
+                OnNeedyDeactivation();
+            }
+            else
+            {
+                Strike();
+                OnNeedyDeactivation();
+                Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
+            }
+        }
+    }
 
-   void WarnPress()
-   {
-      Debug.LogFormat("[Discord Moderation #{0}] Button pressed: WARN", ModuleId);
-      if (ModuleActive)
-      {
-         if (ButtonToPress == "WARN")
-         {
-            Audio.PlaySoundAtTransform("Pass", transform);
-            Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
-            OnNeedyDeactivation();
-         }
-         else
-         {
-            Strike();
-            OnNeedyDeactivation();
-            Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
-         }
-      }
-   }
+    void WarnPress()
+    {
+        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: WARN", ModuleId);
+        if (ModuleActive)
+        {
+            if (ButtonToPress == "WARN")
+            {
+                Audio.PlaySoundAtTransform("Pass", transform);
+                Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
+                OnNeedyDeactivation();
+            }
+            else
+            {
+                Strike();
+                OnNeedyDeactivation();
+                Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
+            }
+        }
+    }
 
-   void TimeoutPress()
-   {
-      Debug.LogFormat("[Discord Moderation #{0}] Button pressed: TIMEOUT", ModuleId);
-      if (ModuleActive)
-      {
-         if (ButtonToPress == "TIMEOUT")
-         {
-            Audio.PlaySoundAtTransform("Pass", transform);
-            Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
-            OnNeedyDeactivation();
-         }
-         else
-         {
-            Strike();
-            OnNeedyDeactivation();
-            Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
-         }
-      }
-   }
+    void TimeoutPress()
+    {
+        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: TIMEOUT", ModuleId);
+        if (ModuleActive)
+        {
+            if (ButtonToPress == "TIMEOUT")
+            {
+                Audio.PlaySoundAtTransform("Pass", transform);
+                Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
+                OnNeedyDeactivation();
+            }
+            else
+            {
+                Strike();
+                OnNeedyDeactivation();
+                Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
+            }
+        }
+    }
 
-   void KickPress()
-   {
-      Debug.LogFormat("[Discord Moderation #{0}] Button pressed: KICK", ModuleId);
-      if (ModuleActive)
-      {
-         if (ButtonToPress == "KICK")
-         {
-            Audio.PlaySoundAtTransform("Pass", transform);
-            Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
-            OnNeedyDeactivation();
-         }
-         else
-         {
-            Strike();
-            OnNeedyDeactivation();
-            Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
-         }
-      }
-   }
-   void BanPress()
-   {
-      Debug.LogFormat("[Discord Moderation #{0}] Button pressed: BAN", ModuleId);
-      if (ModuleActive)
-      {
-         if (ButtonToPress == "BAN")
-         {
-            Audio.PlaySoundAtTransform("Pass", transform);
-            Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
-            OnNeedyDeactivation();
-         }
-         else
-         {
-            Strike();
-            OnNeedyDeactivation();
-            Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
-         }
-      }
-   }
+    void KickPress()
+    {
+        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: KICK", ModuleId);
+        if (ModuleActive)
+        {
+            if (ButtonToPress == "KICK")
+            {
+                Audio.PlaySoundAtTransform("Pass", transform);
+                Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
+                OnNeedyDeactivation();
+            }
+            else
+            {
+                Strike();
+                OnNeedyDeactivation();
+                Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
+            }
+        }
+    }
+    void BanPress()
+    {
+        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: BAN", ModuleId);
+        if (ModuleActive)
+        {
+            if (ButtonToPress == "BAN")
+            {
+                Audio.PlaySoundAtTransform("Pass", transform);
+                Debug.LogFormat("[Discord Moderation #{0}] Module pass.", ModuleId);
+                OnNeedyDeactivation();
+            }
+            else
+            {
+                Strike();
+                OnNeedyDeactivation();
+                Debug.LogFormat("[Discord Moderation #{0}] Strike! Expected {1}", ModuleId, ButtonToPress);
+            }
+        }
+    }
 
-   void ResetModule()
-   {
-      Screen.sprite = ReportBaseImages[0];
-      textUsername.text = "";
-      textWarnCount.text = "";
-      textDateJoined.text = "";
-      textChannelSent.text = "";
-      textMessage.text = "";
-   }
-   void SetMessage()
-   {
-      ruleToBreak = Rnd.Range(0,7);
-      indexMessage = Rnd.Range(0,20);
-      messageChosen = "";
-      string messageDisplayed = "";
+    void ResetModule()
+    {
+        Screen.sprite = ReportBaseImages[0];
+        textUsername.text = "";
+        textWarnCount.text = "";
+        textDateJoined.text = "";
+        textChannelSent.text = "";
+        textMessage.text = "";
+    }
+    void SetMessage()
+    {
+        ruleToBreak = Rnd.Range(0, 7);
+        indexMessage = Rnd.Range(0, 20);
+        messageChosen = "";
+        string messageDisplayed = "";
 
-      switch (ruleToBreak)
-      {
-         case 0:
-            messageChosen = rule0db[indexMessage];
-            break;
-         case 1:
-            messageChosen = rule1db[indexMessage];
-            break;
-         case 2:
-            messageChosen = rule2db[indexMessage];
-            break;
-         case 3:
-            messageChosen = rule3db[indexMessage];
-            break;
-         case 4:
-            messageChosen = rule5db[indexMessage];
-            break;
-         case 5:
-            messageChosen = rule6db[indexMessage];
-            break;
-         case 6:
-            messageChosen = rule7db[indexMessage];
-            break;
-      }
-      for (int i = 0; i < messageChosen.Count(); i++)
-      {
-         if (messageDisplayed.Length % 53 == 52)
-         {
-            messageDisplayed = messageDisplayed + "\n";
-         }
-         messageDisplayed = messageDisplayed + messageChosen[i];
-      }
-      textMessage.text = messageDisplayed;
-   }
+        switch (ruleToBreak)
+        {
+            case 0:
+                messageChosen = rule0db[indexMessage];
+                break;
+            case 1:
+                messageChosen = rule1db[indexMessage];
+                break;
+            case 2:
+                messageChosen = rule2db[indexMessage];
+                break;
+            case 3:
+                messageChosen = rule3db[indexMessage];
+                break;
+            case 4:
+                messageChosen = rule5db[indexMessage];
+                break;
+            case 5:
+                messageChosen = rule6db[indexMessage];
+                break;
+            case 6:
+                messageChosen = rule7db[indexMessage];
+                break;
+        }
+        for (int i = 0; i < messageChosen.Count(); i++)
+        {
+            if (messageDisplayed.Length % 53 == 52)
+            {
+                messageDisplayed = messageDisplayed + "\n";
+            }
+            messageDisplayed = messageDisplayed + messageChosen[i];
+        }
+        textMessage.text = messageDisplayed;
+    }
 
-   void SetChannel()
-   {
-      int channelIndex;
-      List<int> valid = allRuleChannels[ruleToBreak][indexMessage];
+    void SetChannel()
+    {
+        int channelIndex;
+        List<int> valid = allRuleChannels[ruleToBreak][indexMessage];
 
-      int invalidOdds = (ruleToBreak == 5) ? 2 : 4;
-      bool wantInvalid = Rnd.Range(0, invalidOdds) == 0 && valid.Count < channelList.Count;
+        int invalidOdds = (ruleToBreak == 5) ? 2 : 4;
+        bool wantInvalid = Rnd.Range(0, invalidOdds) == 0 && valid.Count < channelList.Count;
 
-      while (true)
-      {
-         channelIndex = Rnd.Range(0, 6);
-         bool isValid = valid.Contains(channelIndex);
-         if (isValid != wantInvalid) break;   // para no primeiro válido/errado procurado
-      }
+        while (true)
+        {
+            channelIndex = Rnd.Range(0, 6);
+            bool isValid = valid.Contains(channelIndex);
+            if (isValid != wantInvalid) break;   // para no primeiro válido/errado procurado
+        }
 
-      channelCorrect = !wantInvalid;
-      textChannelSent.text = channelList[channelIndex];
-   }
+        channelCorrect = !wantInvalid;
+        textChannelSent.text = channelList[channelIndex];
+    }
 
-   void SetUsernameText()
-   {
-      textUsername.text = Usernames[Rnd.Range(0,Usernames.Count)];
-   }
+    void SetUsernameText()
+    {
+        textUsername.text = Usernames[Rnd.Range(0, Usernames.Count)];
+    }
 
-   void SetJoinDate()
-   {
-      if (Rnd.Range(0,4) == 0)
-      {
-         int daysBack = Rnd.Range(0,7);
-         textDateJoined.text = DateTime.Today.AddDays(daysBack*-1).ToString("dd/MM/yyyy");
-         lessThan1Week = true;
-      }
-      else
-      {
-         int daysBack = Rnd.Range(10,365);
-         textDateJoined.text = DateTime.Today.AddDays(daysBack*-1).ToString("dd/MM/yyyy");
-         lessThan1Week = false;
-      }
-   }
-   
-   void SetWarnCount()
-   {
-      if (Rnd.Range(0,2) == 0 || lessThan1Week)
-      {
-         textWarnCount.text = "0";
-      }
-      else
-      {
-         textWarnCount.text = Rnd.Range(1,4).ToString();
-      }
-      warnCount = int.Parse(textWarnCount.text);
-   }
+    void SetJoinDate()
+    {
+        if (Rnd.Range(0, 4) == 0)
+        {
+            int daysBack = Rnd.Range(0, 7);
+            textDateJoined.text = DateTime.Today.AddDays(daysBack * -1).ToString("dd/MM/yyyy");
+            lessThan1Week = true;
+        }
+        else
+        {
+            int daysBack = Rnd.Range(10, 365);
+            textDateJoined.text = DateTime.Today.AddDays(daysBack * -1).ToString("dd/MM/yyyy");
+            lessThan1Week = false;
+        }
+    }
 
-   void CheckButtonToPress()
-   {
-      if (lessThan1Week)
-      {
-         RuleBrokenDebug = "Joined less than 1 week ago";
-         ButtonToPress = "BAN";
-      }
-      else if (ruleToBreak == 1)
-      {
-         RuleBrokenDebug = "Rule 1";
-         ButtonToPress = "TIMEOUT";
-      }
-      else if (ruleToBreak == 2)
-      {
-         RuleBrokenDebug = "2";
-         if (warnCount > 0)
-         {
+    void SetWarnCount()
+    {
+        if (Rnd.Range(0, 2) == 0 || lessThan1Week)
+        {
+            textWarnCount.text = "0";
+        }
+        else
+        {
+            textWarnCount.text = Rnd.Range(1, 4).ToString();
+        }
+        warnCount = int.Parse(textWarnCount.text);
+    }
+
+    void CheckButtonToPress()
+    {
+        if (lessThan1Week)
+        {
+            RuleBrokenDebug = "Joined less than 1 week ago";
             ButtonToPress = "BAN";
-         }
-         else
-         {
+        }
+        else if (ruleToBreak == 1)
+        {
+            RuleBrokenDebug = "Rule 1";
+            ButtonToPress = "TIMEOUT";
+        }
+        else if (ruleToBreak == 2)
+        {
+            RuleBrokenDebug = "2";
+            if (warnCount > 0)
+            {
+                ButtonToPress = "BAN";
+            }
+            else
+            {
+                ButtonToPress = "KICK";
+            }
+        }
+        else if (ruleToBreak == 3)
+        {
+            RuleBrokenDebug = "3";
+            if (indexMessage > 9)
+            {
+                if (warnCount > 0)
+                {
+                    ButtonToPress = "BAN";
+                }
+                else
+                {
+                    ButtonToPress = "KICK";
+                }
+            }
+            else
+            {
+                if (warnCount > 0)
+                {
+                    ButtonToPress = "TIMEOUT";
+                }
+                else
+                {
+                    ButtonToPress = "WARN";
+                }
+            }
+
+        }
+        else if (!channelCorrect && ruleToBreak != 5 && ruleToBreak != 4)
+        {
+            RuleBrokenDebug = "Rule 4";
+            if (warnCount > 0)
+            {
+                ButtonToPress = "WARN";
+            }
+            else
+            {
+                ButtonToPress = "IGNORE";
+            }
+        }
+        else if (ruleToBreak == 4)
+        {
+            RuleBrokenDebug = "Rule 5";
+            if (warnCount > 0)
+            {
+                ButtonToPress = "TIMEOUT";
+            }
+            else
+            {
+                ButtonToPress = "WARN";
+            }
+        }
+        else if (ruleToBreak == 5 && !channelCorrect)
+        {
+            RuleBrokenDebug = "Rule 6";
+            if (warnCount > 0)
+            {
+                ButtonToPress = "KICK";
+            }
+            else
+            {
+                ButtonToPress = "TIMEOUT";
+            }
+        }
+        else if (ruleToBreak == 6)
+        {
+            RuleBrokenDebug = "Rule 7";
+            if (warnCount > 0)
+            {
+                ButtonToPress = "TIMEOUT";
+            }
+            else
+            {
+                ButtonToPress = "WARN";
+            }
+        }
+        else if (warnCount > 2)
+        {
+            RuleBrokenDebug = ">2 warns";
             ButtonToPress = "KICK";
-         }
-      }
-      else if (ruleToBreak == 3)
-      {
-         RuleBrokenDebug = "3";
-         if (indexMessage > 9)
-         {
-            if (warnCount > 0)
-            {
-               ButtonToPress = "BAN";
-            }
-            else
-            {
-               ButtonToPress = "KICK";
-            }
-         }
-         else
-         {
-            if (warnCount > 0)
-            {
-               ButtonToPress = "TIMEOUT";
-            }
-            else
-            {
-               ButtonToPress = "WARN";
-            }
-         }
-         
-      }
-      else if (!channelCorrect && ruleToBreak != 5 && ruleToBreak != 4)
-      {
-         RuleBrokenDebug = "Rule 4";
-         if (warnCount > 0)
-         {
-            ButtonToPress = "WARN";
-         }
-         else
-         {
+        }
+        else
+        {
+            RuleBrokenDebug = "None ";
             ButtonToPress = "IGNORE";
-         }
-      }
-      else if (ruleToBreak == 4)
-      {
-         RuleBrokenDebug = "Rule 5";
-         if (warnCount > 0)
-         {
-            ButtonToPress = "TIMEOUT";
-         }
-         else
-         {
-            ButtonToPress = "WARN";
-         }
-      }
-      else if (ruleToBreak == 5 && !channelCorrect)
-      {
-         RuleBrokenDebug = "Rule 6";
-         if (warnCount > 0)
-         {
-            ButtonToPress = "KICK";
-         }
-         else
-         {
-            ButtonToPress = "TIMEOUT";
-         }
-      }
-      else if (ruleToBreak == 6)
-      {
-         RuleBrokenDebug = "Rule 7";
-         if (warnCount > 0)
-         {
-            ButtonToPress = "TIMEOUT";
-         }
-         else
-         {
-            ButtonToPress = "WARN";
-         }
-      }
-      else if (warnCount > 2)
-      {
-         RuleBrokenDebug = ">2 warns";
-         ButtonToPress = "KICK";
-      }
-      else
-      {
-         RuleBrokenDebug = "None ";
-         ButtonToPress = "IGNORE";
-      }
-   }
+        }
+    }
 
-   void OnDestroy () { //Shit you need to do when the bomb ends
-      Needy.OnPass();
-      ResetModule();
-      ModuleActive = false;
-   }
+    void OnDestroy()
+    { //Shit you need to do when the bomb ends
+        Needy.OnPass();
+        ResetModule();
+        ModuleActive = false;
+    }
 
-   void Activate () { //Shit that should happen when the bomb arrives (factory)/Lights turn on    
+    void Activate()
+    { //Shit that should happen when the bomb arrives (factory)/Lights turn on    
 
-   }
+    }
 
-   protected void OnNeedyActivation () { //Shit that happens when a needy turns on.
-      Screen.sprite = ReportBaseImages[1];
-      SetUsernameText();
-      SetJoinDate();
-      SetWarnCount();
-      SetMessage();
-      SetChannel();
-      CheckButtonToPress();
-      ModuleActive = true;
-      Debug.LogFormat("[Discord Moderation #{0}] Message: {1}", ModuleId, messageChosen);
-      Debug.LogFormat("[Discord Moderation #{0}] Warn count: {1}", ModuleId, warnCount);
-      Debug.LogFormat("[Discord Moderation #{0}] Sent in channel: {1}", ModuleId, textChannelSent.text);
-      Debug.LogFormat("[Discord Moderation #{0}] Date joined: {1}", ModuleId, textDateJoined.text);
-      Debug.LogFormat("[Discord Moderation #{0}] Rule broken: {1}", ModuleId, RuleBrokenDebug);
-      Debug.LogFormat("[Discord Moderation #{0}] Action to be taken: {1}", ModuleId, ButtonToPress);
-      Audio.PlaySoundAtTransform("Active", transform);
-   }
+    protected void OnNeedyActivation()
+    { //Shit that happens when a needy turns on.
+        foreach (var b in Buttons)
+            b.gameObject.SetActive(true);
+        Screen.sprite = ReportBaseImages[1];
+        SetUsernameText();
+        SetJoinDate();
+        SetWarnCount();
+        SetMessage();
+        SetChannel();
+        CheckButtonToPress();
+        ModuleActive = true;
+        Debug.LogFormat("[Discord Moderation #{0}] Message: {1}", ModuleId, messageChosen);
+        Debug.LogFormat("[Discord Moderation #{0}] Warn count: {1}", ModuleId, warnCount);
+        Debug.LogFormat("[Discord Moderation #{0}] Sent in channel: {1}", ModuleId, textChannelSent.text);
+        Debug.LogFormat("[Discord Moderation #{0}] Date joined: {1}", ModuleId, textDateJoined.text);
+        Debug.LogFormat("[Discord Moderation #{0}] Rule broken: {1}", ModuleId, RuleBrokenDebug);
+        Debug.LogFormat("[Discord Moderation #{0}] Action to be taken: {1}", ModuleId, ButtonToPress);
+        Audio.PlaySoundAtTransform("Active", transform);
+    }
 
-   protected void OnNeedyDeactivation () { //Shit that happens when a needy turns off.
-      ModuleActive = false;
-      Needy.OnPass();
-      ResetModule();
-   }
+    protected void OnNeedyDeactivation()
+    { //Shit that happens when a needy turns off.
+        foreach (var b in Buttons)
+            b.gameObject.SetActive(false);
+        ModuleActive = false;
+        Needy.OnPass();
+        ResetModule();
+    }
 
-   protected void OnTimerExpired () { //Shit that happens when a needy turns off due to running out of time.
-      ModuleActive = false;
-      Strike();
-      ResetModule();
-   }
+    protected void OnTimerExpired()
+    { //Shit that happens when a needy turns off due to running out of time.
+        ModuleActive = false;
+        Strike();
+        ResetModule();
+    }
 
-   void Start () { //Shit that you calculate, usually a majority if not all of the module
-      Needy.SetResetDelayTime(30f, 50f);
-   }
+    void Start()
+    { //Shit that you calculate, usually a majority if not all of the module
+        Needy.SetResetDelayTime(30f, 50f);
+    }
 
-   void Update () { //Shit that happens at any point after initialization
+    void Update()
+    { //Shit that happens at any point after initialization
 
-   }
+    }
 
-   void Strike () {
-      Audio.PlaySoundAtTransform("Strike", transform);
-      Needy.HandleStrike();
-   }
+    void Strike()
+    {
+        Audio.PlaySoundAtTransform("Strike", transform);
+        Needy.HandleStrike();
+    }
 
-   #pragma warning disable 414
-   private readonly string TwitchHelpMessage = @"Use !{0} to do something.";
-   #pragma warning restore 414
+#pragma warning disable 414
+    private readonly string TwitchHelpMessage = @"Use !{0} to do something.";
+#pragma warning restore 414
 
-   IEnumerator ProcessTwitchCommand (string Command) {
-      yield return null;
-   }
+    IEnumerator ProcessTwitchCommand(string Command)
+    {
+        yield return null;
+    }
 
-   void TwitchHandleForcedSolve () { //Void so that autosolvers go to it first instead of potentially striking due to running out of time.
-      StartCoroutine(HandleAutosolver());
-   }
+    void TwitchHandleForcedSolve()
+    { //Void so that autosolvers go to it first instead of potentially striking due to running out of time.
+        StartCoroutine(HandleAutosolver());
+    }
 
-   IEnumerator HandleAutosolver () {
-      yield return null;
-   }
+    IEnumerator HandleAutosolver()
+    {
+        yield return null;
+    }
 }
