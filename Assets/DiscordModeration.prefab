@@ -2116,6 +2116,12 @@ MonoBehaviour:
   TimeoutButton: {fileID: 114293094746816238}
   KickButton: {fileID: 114164778709012708}
   BanButton: {fileID: 114205297932099676}
+  HighlightObjs:
+  - {fileID: 1974622228093132}
+  - {fileID: 1544897225697986}
+  - {fileID: 1968436212207486}
+  - {fileID: 1175400925212472}
+  - {fileID: 1894999500220108}
   textUsername: {fileID: 102635635850643150}
   textMessage: {fileID: 102469420928427032}
   textWarnCount: {fileID: 102902255484089174}
@@ -2125,7 +2131,7 @@ MonoBehaviour:
   ReportBaseImages:
   - {fileID: 21300000, guid: 056f604ef7e15944cabf7c6eb3c22ae9, type: 3}
   - {fileID: 21300000, guid: 4f9f54a64d6cb7b4482bc8e2f3941468, type: 3}
-  ModuleSelectable: {fileID: 0}
+  ModuleSelectable: {fileID: 114139553842080666}
 --- !u!114 &114205297932099676
 MonoBehaviour:
   m_ObjectHideFlags: 1

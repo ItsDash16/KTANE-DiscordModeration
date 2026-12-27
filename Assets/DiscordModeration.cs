@@ -24,6 +24,11 @@ public class DiscordModeration : MonoBehaviour
     public KMSelectable KickButton;
     public KMSelectable BanButton;
 
+    public GameObject[] HighlightObjs;
+    private static readonly float[] _xScales = new float[5] { 0.5f, 0.5f, 0.4f, 0.6f, 0.55f };
+    private const float _yScale = 0.36f;
+    private const float _zScale = 1.1f;
+
     // TEXT
     public TextMesh textUsername;
     public TextMesh textMessage;
@@ -491,9 +496,9 @@ public class DiscordModeration : MonoBehaviour
         Buttons[2] = TimeoutButton;
         Buttons[3] = KickButton;
         Buttons[4] = BanButton;
-        foreach (var b in Buttons)
-            b.gameObject.SetActive(false);
 
+        for (int i = 0; i < HighlightObjs.Length; i++)
+            HighlightObjs[i].transform.localScale = new Vector3(0, 0, 0);
 
         allMessages = new List<List<string>>
       {
@@ -511,9 +516,9 @@ public class DiscordModeration : MonoBehaviour
 
     void IgnorePress()
     {
-        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: IGNORE", ModuleId);
         if (ModuleActive)
         {
+            Debug.LogFormat("[Discord Moderation #{0}] Button pressed: IGNORE", ModuleId);
             if (ButtonToPress == "IGNORE")
             {
                 Audio.PlaySoundAtTransform("Pass", transform);
@@ -531,9 +536,9 @@ public class DiscordModeration : MonoBehaviour
 
     void WarnPress()
     {
-        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: WARN", ModuleId);
         if (ModuleActive)
         {
+            Debug.LogFormat("[Discord Moderation #{0}] Button pressed: WARN", ModuleId);
             if (ButtonToPress == "WARN")
             {
                 Audio.PlaySoundAtTransform("Pass", transform);
@@ -551,9 +556,9 @@ public class DiscordModeration : MonoBehaviour
 
     void TimeoutPress()
     {
-        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: TIMEOUT", ModuleId);
         if (ModuleActive)
         {
+            Debug.LogFormat("[Discord Moderation #{0}] Button pressed: TIMEOUT", ModuleId);
             if (ButtonToPress == "TIMEOUT")
             {
                 Audio.PlaySoundAtTransform("Pass", transform);
@@ -571,9 +576,9 @@ public class DiscordModeration : MonoBehaviour
 
     void KickPress()
     {
-        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: KICK", ModuleId);
         if (ModuleActive)
         {
+            Debug.LogFormat("[Discord Moderation #{0}] Button pressed: KICK", ModuleId);
             if (ButtonToPress == "KICK")
             {
                 Audio.PlaySoundAtTransform("Pass", transform);
@@ -590,9 +595,9 @@ public class DiscordModeration : MonoBehaviour
     }
     void BanPress()
     {
-        Debug.LogFormat("[Discord Moderation #{0}] Button pressed: BAN", ModuleId);
         if (ModuleActive)
         {
+            Debug.LogFormat("[Discord Moderation #{0}] Button pressed: BAN", ModuleId);
             if (ButtonToPress == "BAN")
             {
                 Audio.PlaySoundAtTransform("Pass", transform);
@@ -837,8 +842,6 @@ public class DiscordModeration : MonoBehaviour
 
     protected void OnNeedyActivation()
     { //Shit that happens when a needy turns on.
-        foreach (var b in Buttons)
-            b.gameObject.SetActive(true);
         Screen.sprite = ReportBaseImages[1];
         SetUsernameText();
         SetJoinDate();
@@ -846,6 +849,8 @@ public class DiscordModeration : MonoBehaviour
         SetMessage();
         SetChannel();
         CheckButtonToPress();
+        for (int i = 0; i < HighlightObjs.Length; i++)
+            HighlightObjs[i].transform.localScale = new Vector3(_xScales[i], _yScale, _zScale);
         ModuleActive = true;
         Debug.LogFormat("[Discord Moderation #{0}] Message: {1}", ModuleId, messageChosen);
         Debug.LogFormat("[Discord Moderation #{0}] Warn count: {1}", ModuleId, warnCount);
@@ -858,10 +863,10 @@ public class DiscordModeration : MonoBehaviour
 
     protected void OnNeedyDeactivation()
     { //Shit that happens when a needy turns off.
-        foreach (var b in Buttons)
-            b.gameObject.SetActive(false);
         ModuleActive = false;
         Needy.OnPass();
+        for (int i = 0; i < HighlightObjs.Length; i++)
+            HighlightObjs[i].transform.localScale = new Vector3(0, 0, 0);
         ResetModule();
     }
 
