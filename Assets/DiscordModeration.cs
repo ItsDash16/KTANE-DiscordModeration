@@ -175,26 +175,26 @@ public class DiscordModeration : MonoBehaviour
 
     private List<string> rule2db = new List<string>
    {
-      "at least i have a working leg",
-      "shut up, loser, go back to the pigsty where you came from",
-      "still not a real woman lmao",
-      "stop actig like a fucking fag",
-      "go kill yourself loser",
-      "shut the fuck up you poopyhead >:(",
-      "i will steal your tung tung tung sahur in steal a brainrot if you don't shut up",
-      "imagine being black",
-      "there are only 2 genders",
-      "I identify as a lego brick",
-      "that explains why you are such a fucking bitch",
-      "you arent even white enought for that",
-      "ok go back to the dishes",
-      "he belives in evolution lol you should read the bible one day",
-      "omg go back to walking in fours you \"therian\" bitch",
-      "no boobies, no deal",
-      "sorry, i do not interact with people that belives in christianity",
-      "sorry, i do not interact with people that belives in atheism",
-      "Désolé, je n'interagis pas avec des personnes qui croient au judaïsme.",
-      "SHUT UP OR I'LL BREAK INTO YOUR HOUSE AND FUCKING DO YOUR MOTHER AS YOU SLEEP!!!1!"
+        "at least i have a working leg",
+        "shut up loser, go back to the pigsty where you came from",
+        "when you actually get fucking EMPLOYED at a REAL JOB ill talk to you again.",
+        "stop actig like a fucking idiot",
+        "of course someone with that flag in their bio has the worst take ever",
+        "shut the fuck up you poopyhead >:(",
+        "i will steal your tung tung tung sahur in steal a brainrot if you don't shut up",
+        "imagine being born in texas and thinking your opinion matters",
+        "there are only 2 genders",
+        "I identify as a lego brick",
+        "that explains why you are such a fucking bitch",
+        "keep talking like that and see how fast i will explode your stupid ass",
+        "ok go back to the dishes",
+        "he belives in evolution lol you should read the bible one day",
+        "omg go back to walking in fours you \"therian\" bitch",
+        "no boobies, no deal",
+        "sorry, i do not interact with people that belives in christianity",
+        "sorry, i do not interact with people that belives in atheism",
+        "Désolé, je n'interagis pas avec des personnes qui croient au judaïsme.",
+        "SHUT UP OR I'LL BREAK INTO YOUR HOUSE AND FUCKING DO YOUR MOTHER AS YOU SLEEP!!!1!"
    };
 
     private List<string> rule3db = new List<string>
@@ -228,7 +228,7 @@ public class DiscordModeration : MonoBehaviour
       "@everyone GUYS LOOK AT THIS!!",
       "YES YES YES YES YES LETS GO YES YES YES YES YES",
       "@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone@everyone",
-      "magnet:?xt=urn:btih:CENXHQ2OZ4ZIBRHHNHRTCBN3AGWV4FP4",
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "Pirate token pirate token searching chests until I get the pirate token, every chest you see you know I'm gonna open, grinding all night got the whole squad hopin'",
       "Don’t buy the Renegade skin if you respect OG Fortnite players. It’s more than a skin; it’s a symbol of their early commitment and grind. Let them keep their exclusivity.",
       "VOTE GLOW SQUID VOTE GLOW SQUID VOTE GLOW SQUID VOTE GLOW SQUID VOTE GLOW SQUID",
@@ -248,7 +248,7 @@ public class DiscordModeration : MonoBehaviour
     private List<string> rule6db = new List<string>
    {
       "yo guys come watch my stream https://www.twitch.tv/exilibr",
-      "https://bit.ly/freegamestrust just download the pirate copy, it costs like, 0 dollars",
+      "freegamestrust.com just download the pirate copy, it costs like, 0 dollars",
       "hey guys, i'm making a discord server and i would like if you joined. i would realy appreciate it! discord.gg/VeryFunServer",
       "subscribe to Exilibr for awesome videos",
       "https://youtu.be/HVtzYrzGdwk?si=4crQgnHbpC3NkLpW",

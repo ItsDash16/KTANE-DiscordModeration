@@ -17,11 +17,12 @@ MonoBehaviour:
   description: "So now I get to multitask the two worst jobs?!\n\nYou're now a discord
     moderator!! Your task is to check reports made by other members from a discord
     server and check what action should be taken against the user.\n\nThanks to MykiiVT
-    for being my secret santa and the organizers for hosting this event!\nTHIS MODULE
-    MAY INCLUDE UNCONFORTABLE MESSAGES FOR SOME PEOPLE!\nANY USERNAME THAT MAY APPEAR
-    IN THIS MODULE DOES NOT RELATE TO THE BEHAVIOR FROM THE REAL PERSON BEHIND IT.\n\nThe
-    manual can be found in the manuals folder of the game or at ktane.timwi.de.\n\r\nContact
-    @itsdash16 on Discord if there are any bugs."
+    for being my secret santa and the organizers for hosting this event!\n\nWARNING:
+    THIS MODULE MAY INCLUDE UNCONFORTABLE MESSAGES FOR SOME PEOPLE/MINORITIES AND
+    THEY ARE NOT MEANT TO HARM THE DEFUSER. ANY USERNAME THAT MAY APPEAR IN THIS MODULE
+    DOES NOT RELATE TO THE BEHAVIOR FROM THE REAL PERSON BEHIND IT.\n\nTwitch Plays
+    support soon :3\nThe manual can be found in the manuals folder of the game or
+    at ktane.timwi.de.\n\r\nContact @itsdash16 on Discord if there are any bugs."
   version: 1.0.0
   outputFolder: build
-  previewImage: {fileID: 0}
+  previewImage: {fileID: 2800000, guid: 1f77182b6ec38c84cb9f7fcaf72722c0, type: 3}
